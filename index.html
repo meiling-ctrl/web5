@@ -1,0 +1,77 @@
+<html>
+<head>WEB-5</head>
+<style>
+    #root {
+        background-color: black;
+        color: white;
+        font-size: 2em;
+        text-align: center;
+        height: 100vh;
+    }
+</style>
+<body>
+    <!--INI KONTEN SAYA -->
+    <div id="root">
+        <input type="text" placeholder="username" id="usernameinput" />
+        <input type="password" placeholder="password" id="passwordinput" />
+        <button onclick="onLogin()" id="loginButton">LOGIN</button>
+        <button onclick="onLogout()" id="logoutButton">LOGOUT</button>
+        <br/>
+        <h1 id="admin">LOGIN SEBAGAI ADMIN</h1>
+        <h1 id="basic">LOGIN SEBAGAI USER BIASA</h1>
+    </div>
+
+    <script type="application/javascript">
+
+        let usernameinput = document.getElementById('usernameinput');
+        let passwordinput = document.getElementById('passwordinput');
+        let loginButton = document.getElementById('loginButton');
+        let logoutButton = document.getElementById('logoutButton');
+        let admin = document.getElementById('admin');
+        let basic = document.getElementById('basic');
+
+        admin.style.display = "none";
+        basic.style.display = "none";
+        logoutButton.style.display = "none";
+
+        function onLogin() {
+          localStorage.setItem("username", usernameinput.value);
+          logoutButton.style.display = "block";
+          if(usernameinput.value == "admin" && passwordinput.value == "admin123") {
+            localStorage.setItem("role", "admin");
+            usernameinput.style.display = "none"
+            passwordinput.style.display = "none"
+            loginButton.style.display = "none"
+            basic.style.display = "none";
+            admin.style.display = "block";
+          }else {
+            usernameinput.style.display = "none"
+            passwordinput.style.display = "none"
+            loginButton.style.display = "none"
+            localStorage.setItem("role", "basic");
+            admin.style.display = "none";
+            basic.style.display = "block";
+          }
+        }
+
+        if(localStorage.getItem('username')){
+          usernameinput.style.display = "none"
+          passwordinput.style.display = "none"
+           loginButton.style.display = "none"
+           logoutButton.style.display = "block";
+           if(localStorage.getItem('role') == "admin"){
+            basic.style.display = "none";
+            admin.style.display = "block";
+          }else{
+            admin.style.display = "none";
+            basic.style.display = "block";
+          }
+        }
+
+          function onLogout() {
+            localStorage.clear();
+            location.reload();
+        }
+    </script>
+</body>
+</html>
